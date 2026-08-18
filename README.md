@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Learniee — Parent Dashboard & Course Search
 
-## Getting Started
+## Overview
 
-First, run the development server:
+Learniee is a small ed-tech platform built for the Urja Talents Full Stack Developer internship assessment. It allows parents to create an account, log in, view their profile, and search for courses for their child through a responsive dashboard.
 
-```bash
+## Features
+
+- Sign up and login with persistent authentication
+- Protected dashboard route
+- Logged-in user information
+- Course search by name or subject
+- Combinable filters for:
+  - Grade
+  - Subject
+  - Price range
+  - Teacher rating
+- Sorting by price and teacher rating
+- Load More pagination
+- Loading, error, and no-results states
+- Responsive desktop and mobile UI
+
+## Tech Stack
+
+- Next.js 16.3.1
+- React 19.2.8
+- TypeScript
+- Tailwind CSS
+- SQLite with better-sqlite3
+- bcryptjs
+- JWT-based authentication
+
+## Data Storage
+
+Course and user data are stored locally in a SQLite database:
+
+`learniee.db`
+
+The database contains `users` and `courses` tables. Course data is seeded automatically when the courses API is first accessed and the courses table is empty.
+
+Example course row:
+
+```json
+{
+  "id": 1,
+  "name": "Introduction to Algebra",
+  "subject": "Mathematics",
+  "grade": 6,
+  "price": 1200,
+  "teacher_name": "Dr. Anil Sharma",
+  "teacher_rating": 4.5,
+  "description": "Build a strong foundation in algebraic expressions, equations, and problem-solving techniques.",
+  "duration": "8 weeks"
+}
+
+Authentication
+
+Passwords are hashed using bcryptjs. Authentication uses JWTs stored in an HTTP-only cookie. The dashboard is protected so unauthenticated users are redirected to the login page.
+
+Assumptions
+
+The assessment mentions that parents can search and book courses, but the detailed requirements focus on course discovery and search functionality and do not specify a booking or checkout flow. Therefore, this implementation focuses on the requested authentication, parent dashboard, and course search functionality.
+
+Running Locally
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For complete setup and demonstration instructions, see RUN_PROJECT.md
